@@ -11,21 +11,40 @@ export function HomeHero({
   className?: string;
 }) {
   return (
-    <Section className={cn(centered && "text-center", className)}>
+    <Section
+      className={cn(centered && "items-center gap-0 text-center font-sans antialiased", className)}
+    >
       <Image
         src="/img/avatar.jpg"
         alt="Brian Lovin"
         width={60}
         height={60}
         draggable={false}
-        className={cn("mb-8 rounded-full select-none", centered && "mx-auto")}
+        className={cn(
+          "rounded-full select-none",
+          centered ? "mb-3" : "mb-8",
+          centered && "mx-auto",
+        )}
       />
 
-      <h1 id="home-title" className="text-2xl font-semibold">
+      <h1
+        id="home-title"
+        className={cn(
+          centered
+            ? "text-primary font-sans text-[15px] leading-tight font-medium tracking-[-0.011em] antialiased"
+            : "text-2xl font-semibold",
+        )}
+      >
         Brian Lovin
       </h1>
 
-      <p className="text-secondary text-2xl font-semibold text-pretty">
+      <p
+        className={cn(
+          centered
+            ? "text-secondary mt-1 max-w-[22rem] font-sans text-[15px] leading-snug font-medium tracking-[-0.011em] text-balance antialiased"
+            : "text-secondary text-2xl font-semibold text-pretty",
+        )}
+      >
         I&apos;m a software designer living in New York, currently making AI products at Notion.
       </p>
     </Section>

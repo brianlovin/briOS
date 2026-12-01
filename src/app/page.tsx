@@ -43,8 +43,8 @@ export default function Home() {
 
 function MinimalHome() {
   return (
-    <div className="text-primary flex min-h-svh w-full flex-1 items-center justify-center leading-[1.6]">
-      <HomeHero centered className="w-full max-w-xl" />
+    <div className="text-primary flex min-h-svh w-full flex-1 items-center justify-center px-6 font-sans antialiased">
+      <HomeHero centered className="w-fit max-w-full" />
     </div>
   );
 }
