@@ -5,6 +5,7 @@ import { Inter, Source_Serif_4 } from "next/font/google";
 import { PropsWithChildren } from "react";
 
 import { ClientShell } from "@/components/ClientShell";
+import { isMinimalHomepageEnabled } from "@/config/flags";
 import { DEFAULT_METADATA, SITE_CONFIG } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
       </head>
       <body className={cn(inter.variable, ptSerif.variable)}>
         <Providers>
-          <ClientShell>{children}</ClientShell>
+          <ClientShell minimalHomepage={isMinimalHomepageEnabled()}>{children}</ClientShell>
         </Providers>
       </body>
     </html>

@@ -13,6 +13,7 @@ import {
   Section,
   SectionHeading,
 } from "@/components/shared/ListComponents";
+import { isMinimalHomepageEnabled } from "@/config/flags";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { createMetadata, createPersonJsonLd, SITE_CONFIG } from "@/lib/metadata";
 import { isPlaceholderNotionBuild } from "@/lib/notion";
@@ -26,7 +27,7 @@ export const metadata: Metadata = createMetadata({
   rss: `${SITE_CONFIG.url}/writing/rss.xml`,
 });
 
-export default async function Home() {
+export default function Home() {
   const personJsonLd = createPersonJsonLd();
 
   return (
@@ -35,51 +36,65 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
       />
-      <div className="flex flex-1 flex-col">
-        <div className="flex-1 overflow-y-auto">
-          <div className="text-primary mx-auto flex max-w-2xl flex-1 flex-col gap-16 py-16 leading-[1.6] sm:py-32">
-            <HomeHero />
+      {isMinimalHomepageEnabled() ? <MinimalHome /> : <FullHome />}
+    </>
+  );
+}
 
-            <Section className="flex flex-row gap-2">
-              <ListItem href="https://x.com/brian_lovin" className="group -ml-1 p-2">
-                <XIcon size={28} className="text-quaternary group-hover:text-primary select-none" />
-              </ListItem>
-              <ListItem href="https://www.youtube.com/@brian_lovin" className="group p-2">
-                <YouTubeIcon
-                  size={32}
-                  className="text-quaternary select-none group-hover:text-[#FF0302]"
-                  playIconClassName="fill-[var(--background-color-main)] sm:fill-[var(--background-color-elevated)]  group-hover:fill-white"
-                />
-              </ListItem>
-              <ListItem href="https://github.com/brianlovin" className="group p-2">
-                <GitHubIcon
-                  size={28}
-                  className="text-quaternary group-hover:text-primary select-none"
-                />
-              </ListItem>
-            </Section>
+function MinimalHome() {
+  return (
+    <div className="text-primary flex min-h-svh w-full flex-1 items-center justify-center leading-[1.6]">
+      <HomeHero centered className="w-full max-w-xl" />
+    </div>
+  );
+}
 
-            <Section>
-              <Link href="/writing" className="group flex items-center">
-                <SectionHeading className="group-hover:text-primary transition-colors">
-                  Writing
-                </SectionHeading>
-                <ChevronRight
-                  size={32}
-                  className="text-quaternary group-hover:text-primary transition-all duration-150 group-hover:translate-x-0.5"
-                />
-              </Link>
-              <RecentWriting />
-            </Section>
+function FullHome() {
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className="flex-1 overflow-y-auto">
+        <div className="text-primary mx-auto flex max-w-2xl flex-1 flex-col gap-16 py-16 leading-[1.6] sm:py-32">
+          <HomeHero />
 
-            <Section>
-              <SectionHeading>Projects</SectionHeading>
-              <ProjectsList />
-            </Section>
-          </div>
+          <Section className="flex flex-row gap-2">
+            <ListItem href="https://x.com/brian_lovin" className="group -ml-1 p-2">
+              <XIcon size={28} className="text-quaternary group-hover:text-primary select-none" />
+            </ListItem>
+            <ListItem href="https://www.youtube.com/@brian_lovin" className="group p-2">
+              <YouTubeIcon
+                size={32}
+                className="text-quaternary select-none group-hover:text-[#FF0302]"
+                playIconClassName="fill-[var(--background-color-main)] sm:fill-[var(--background-color-elevated)]  group-hover:fill-white"
+              />
+            </ListItem>
+            <ListItem href="https://github.com/brianlovin" className="group p-2">
+              <GitHubIcon
+                size={28}
+                className="text-quaternary group-hover:text-primary select-none"
+              />
+            </ListItem>
+          </Section>
+
+          <Section>
+            <Link href="/writing" className="group flex items-center">
+              <SectionHeading className="group-hover:text-primary transition-colors">
+                Writing
+              </SectionHeading>
+              <ChevronRight
+                size={32}
+                className="text-quaternary group-hover:text-primary transition-all duration-150 group-hover:translate-x-0.5"
+              />
+            </Link>
+            <RecentWriting />
+          </Section>
+
+          <Section>
+            <SectionHeading>Projects</SectionHeading>
+            <ProjectsList />
+          </Section>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
