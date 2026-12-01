@@ -43,8 +43,10 @@ export default function Home() {
 
 function MinimalHome() {
   return (
-    <div className="text-primary flex min-h-svh w-full flex-1 items-center justify-center px-6 font-sans antialiased">
-      <HomeHero centered className="w-fit max-w-full" />
+    <div className="flex min-h-svh w-full flex-1 items-end px-6 pb-8 font-sans antialiased sm:px-10 sm:pb-10">
+      <p className="text-secondary max-w-[22rem] text-left font-sans text-[15px] leading-snug font-medium tracking-[-0.011em] text-pretty antialiased">
+        I&apos;m a software designer living in New York, currently making AI products at Notion.
+      </p>
     </div>
   );
 }
