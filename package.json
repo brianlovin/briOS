@@ -80,7 +80,7 @@
     "@types/sanitize-html": "^2.16.2",
     "decode-ico": "^0.4.1",
     "eslint": "^9",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.4.6",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
     "eslint-plugin-simple-import-sort": "^14.0.0",
