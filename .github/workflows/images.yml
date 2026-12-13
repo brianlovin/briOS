@@ -25,4 +25,4 @@ jobs:
 
       - name: Compress Images
         # Authenticates with the job's `github.token` by default; it can't update PRs from forks.
-        uses: calibreapp/image-actions@9d037c06280028c110ff61c433ad4dc7d33c3c43 # 1.5.0
+        uses: calibreapp/image-actions@761ca74da1e23f79c4892b4311e153f2d93780eb # 1.6.0
