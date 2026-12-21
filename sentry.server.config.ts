@@ -6,4 +6,7 @@ import * as Sentry from "@sentry/nextjs";
 
 import { sentryOptions } from "@/lib/observability/sentry-options";
 
-Sentry.init(sentryOptions);
+Sentry.init({
+  ...sentryOptions,
+  integrations: (defaults) => [...defaults, Sentry.serveTunnelIntegration({ path: "/monitoring" })],
+});

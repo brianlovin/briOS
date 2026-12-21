@@ -8,6 +8,10 @@ initBotId({
   protect: [...HN_BOTID_PROTECTED_ROUTES],
 });
 
-Sentry.init(sentryOptions);
+Sentry.init({
+  ...sentryOptions,
+  // Keep the ad-block tunnel on /monitoring. Markdown negotiation already skips that path.
+  tunnel: { path: "/monitoring" },
+});
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
